@@ -61,9 +61,12 @@ function render() {
     return [article];
   }));
   if (complete) {
-    $('share-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(summary());
+    const encoded = encodeURIComponent(summary());
+    $('share-x').href = 'https://twitter.com/intent/tweet?text=' + encoded;
+    $('share-threads').href = 'https://www.threads.net/intent/post?text=' + encoded;
   } else {
     $('share-x').removeAttribute('href');
+    $('share-threads').removeAttribute('href');
   }
 }
 
