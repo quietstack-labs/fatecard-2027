@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141410">
+<title>FateCard 2027 | Your Free Three-Card Tarot Reading</title>
+<meta name="description" content="Turn three Major Arcana cards for love, money and a hidden warning. Download your free 2027 Destiny Aura Card. Available in English and Korean.">
+<link rel="canonical" href="https://quietstack-labs.github.io/fatecard-2027/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FateCard 2027 | Three Cards for the Year Ahead">
+<meta property="og:description" content="Draw your 2027 love, money and hidden warning cards. Take your Destiny Aura with you.">
+<meta property="og:url" content="https://quietstack-labs.github.io/fatecard-2027/">
+<meta property="og:image" content="https://quietstack-labs.github.io/fatecard-2027/og.png">
+<meta property="og:image:alt" content="Three gold-ink tarot cards for FateCard 2027">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FateCard 2027 | Three Cards for the Year Ahead">
+<meta name="twitter:description" content="A free, private tarot spread for love, money and a hidden warning.">
+<meta name="twitter:image" content="https://quietstack-labs.github.io/fatecard-2027/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FateCard 2027","url":"https://quietstack-labs.github.io/fatecard-2027/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":["en","ko"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="icon" href="seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="site-head">
+<a class="wordmark" href="./"><img src="seal.svg" width="24" height="24" alt=""> FATECARD <span>2027</span></a>
+<nav aria-label="Language"><button id="lang-en" type="button" lang="en" aria-pressed="true">EN</button><button id="lang-ko" type="button" lang="ko" aria-pressed="false">한국어</button></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="intro">
+    <p class="eyebrow" data-t="eyebrow">A TAROT READING FOR 2027</p>
+    <h1 id="hero-title" data-t="title">What is 2027<br>asking of you?</h1>
+    <p class="lead" data-t="lead">Turn three cards for love, money, and the pattern you might be missing.</p>
+    <form id="draw-form">
+      <div class="fields">
+        <label><span data-t="birth">Birth date</span><input type="date" id="birth" min="1900-01-01" required></label>
+        <label><span data-t="focus">Focus (optional)</span><select id="focus">
+          <option value="" data-t="none">Open reading</option>
+          <option value="love" data-t="loveFocus">Love &amp; Attraction</option>
+          <option value="wealth" data-t="wealthFocus">Wealth &amp; Career</option>
+          <option value="turning" data-t="turnFocus">2027 Turning Point</option>
+        </select></label>
+      </div>
+      <button class="primary" type="submit"><span data-t="shuffle">Shuffle my cards</span><span aria-hidden="true">↗</span></button>
+      <p class="subtle privacy" data-t="privacy">Free to draw. Your birth date stays in this browser.</p>
+    </form>
+  </div>
+  <div class="spread-panel" id="spread-panel">
+    <div class="spread-heading"><span data-t="spread">THE THREE-CARD SPREAD</span><span aria-hidden="true">✦</span></div>
+    <div class="spread" id="spread">
+      <div class="slot"><button type="button" class="card" disabled><span class="card-inner"><span class="face back"></span><span class="face front"></span></span></button><span data-t="love">Love</span></div>
+      <div class="slot"><button type="button" class="card" disabled><span class="card-inner"><span class="face back"></span><span class="face front"></span></span></button><span data-t="money">Money</span></div>
+      <div class="slot"><button type="button" class="card" disabled><span class="card-inner"><span class="face back"></span><span class="face front"></span></span></button><span data-t="warning">Hidden warning</span></div>
+    </div>
+    <p class="instruction" id="draw-status" role="status" data-t="waiting">Enter your birth date to shuffle the deck.</p>
+  </div>
+</section>
+<section id="reading" class="reading" aria-labelledby="reading-title" hidden>
+  <p class="eyebrow" data-t="yourSpread">FATECARD / YOUR SPREAD</p>
+  <h2 id="reading-title" data-t="readingTitle">Your 2027 reading</h2>
+  <p class="subtle" id="focus-note" hidden></p>
+  <div class="interpretations" id="interpretations"></div>
+  <div id="share" hidden>
+    <h3 data-t="aura">Your 2027 Destiny Aura Card</h3>
+    <div class="actions">
+      <button class="primary" id="download" type="button" data-t="download">Download PNG</button>
+      <a class="button" id="share-x" target="_blank" rel="noopener noreferrer" data-t="shareX">Share on X ↗</a>
+      <button class="button" id="copy" type="button" data-t="copy">Copy result</button>
+    </div>
+    <p class="subtle" id="share-status" role="status"></p>
+  </div>
+</section>
+<section class="offer" aria-labelledby="offer-title">
+  <div class="offer-copy">
+    <p class="eyebrow" data-t="locked">✦ LOCKED PREVIEW</p>
+    <h2 id="offer-title" data-t="offer">Your full 2027 playbook</h2>
+    <p data-t="detail">A month-by-month guide to love, wealth and lucky dates. Includes the printable PDF, Lucky Dates Workbook and a ritual tracker for Google Sheets or Notion import.</p>
+    <div class="actions"><a class="primary" href="https://playmaster72.gumroad.com/l/fatecard-2027" data-t="checkout">Check Gumroad availability ↗</a></div>
+    <p class="subtle" data-t="pending">Gumroad listing pending. Direct USDC delivery is by arrangement.</p>
+    <details><summary data-t="usdc">Direct USDC</summary><p data-t="arrange">Confirm the network, price and delivery with the seller before you transfer. A wallet transfer alone does not unlock a download.</p><a href="mailto:admin@ratingplay.cc?subject=FateCard%202027%20USDC" data-t="contact">Ask about USDC delivery ↗</a><code>0x9bf9be52795B16B15984Cb031bA26A8718a05737</code></details>
+  </div>
+  <div class="sample">
+    <p class="eyebrow" data-t="sampleMonth">01 / JANUARY</p>
+    <h3 data-t="sampleTitle">Strength</h3>
+    <p data-t="sample">Practice one sentence you can repeat calmly in a conversation that matters.</p>
+    <p class="teaser" data-t="sampleLocked">FEB–DEC • MONTHLY RITUALS &amp; DATES · LOCKED</p>
+  </div>
+</section>
+</main>
+<footer><a href="https://quietstack-labs.github.io/">QuietStack Lab</a><p data-t="footer">Tarot for reflection and entertainment. Lucky dates are planning prompts.</p></footer>
+<noscript>This reading requires JavaScript. / 리딩을 열려면 JavaScript가 필요합니다.</noscript>
+</body>
+</html>

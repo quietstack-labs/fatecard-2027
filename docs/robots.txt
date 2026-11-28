@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quietstack-labs.github.io/fatecard-2027/sitemap.xml

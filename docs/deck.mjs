@@ -1,0 +1,273 @@
+// Original geometric emblems and position-specific interpretations.
+// Position order is love, money, then warning.
+const entries = [
+  [
+    "0",
+    "The Fool",
+    "바보",
+    "M30 73Q55 18 81 47M29 73h30m-18 8h30M78 39l10 8-10 8",
+    "Try a low-pressure invitation before planning the perfect opener. Notice whether curiosity runs both ways.",
+    "Give an unfamiliar skill one small trial. Set a time and spending limit first.",
+    "Excitement can make a missing detail look like freedom. Check your way back before the leap.",
+    "부담 없는 제안을 해보고 서로를 궁금해하는지 살펴보세요.",
+    "낯선 기술을 작게 시험해 보세요. 먼저 시간과 비용의 한도를 정하세요.",
+    "설레더라도 뛰어들기 전에 돌아올 길을 확인하세요."
+  ],
+  [
+    "I",
+    "The Magician",
+    "마법사",
+    "M24 64q16-36 36 0t36 0q-16-36-36 0t-36 0M60 31v64",
+    "Say what you want plainly and give the other person room to answer. Clarity can do more than a perfectly timed message.",
+    "Combine two skills into an offer with a concrete outcome. Show a sample before promising the whole thing.",
+    "Check that you can deliver what you promise in an ordinary week.",
+    "원하는 것을 솔직히 말하고 상대가 대답할 시간을 주세요.",
+    "이미 쓰는 기술 두 가지를 묶어 성과가 분명한 제안을 만들고 예시를 보여주세요.",
+    "평범한 한 주에도 약속을 지킬 수 있는지 확인하세요."
+  ],
+  [
+    "II",
+    "The High Priestess",
+    "여사제",
+    "M77 30a32 32 0 1 0 16 48 29 29 0 0 1-16-48ZM28 90V41m65 47V41",
+    "Pause before filling a silence with explanations. Separate what you observed from what you inferred before asking.",
+    "Read the terms beneath an attractive headline. Payment dates and cancellation clauses matter as much as the rate.",
+    "Ask whether your silence is protecting an idea or postponing a conversation.",
+    "침묵을 설명으로 채우기 전에 직접 본 것과 추측한 것을 나눠 적어보세요.",
+    "매력적인 단가만큼 지급일과 해지 조건도 꼼꼼히 읽으세요.",
+    "침묵이 아이디어를 지키는지 대화를 미루는지 살펴보세요."
+  ],
+  [
+    "III",
+    "The Empress",
+    "여황제",
+    "M60 93V40m0 30Q21 68 27 43q27 0 33 27m0 7q39-4 33-29-26 1-33 29M40 91h40",
+    "Make affection tangible. Try a meal, a walk, or one uninterrupted hour together.",
+    "Improve one repeatable process in the work that already produces results before buying another tool.",
+    "If giving has become the price of belonging, reserve an evening or budget line for yourself.",
+    "식사나 산책처럼 애정을 느낄 수 있는 한 시간을 마련하세요.",
+    "도구를 사기 전에 이미 성과를 내는 작업의 절차 하나를 개선하세요.",
+    "저녁 한 번이나 예산 한 항목은 나를 위해 남겨두세요."
+  ],
+  [
+    "IV",
+    "The Emperor",
+    "황제",
+    "M25 84h70V53L80 67 60 36 40 67 25 53Zm0 9h70",
+    "Set boundaries both people can follow. Agree what availability actually means on an ordinary Tuesday.",
+    "Set a weekly money review and write down the threshold at which a purchase gets a second look.",
+    "Ask whether the rule you are defending still solves the original problem.",
+    "두 사람 모두 지킬 수 있도록 연락이나 만남의 기준을 구체화하세요.",
+    "매주 돈을 점검하고 다시 생각할 지출의 기준을 적어두세요.",
+    "지키려는 규칙이 여전히 처음의 문제를 해결하는지 살펴보세요."
+  ],
+  [
+    "V",
+    "The Hierophant",
+    "교황",
+    "M60 27v67M43 41h34M34 53h52M28 66h64M31 86l19-16m39 16L70 70",
+    "Compare what each person learned a relationship should look like. Keep one custom you both enjoy.",
+    "Ask an experienced person a narrow question about a step you actually plan to take.",
+    "A familiar title can hide weak evidence. Ask how the advice was tested in circumstances like yours.",
+    "각자 어떤 관계가 당연하다고 배웠는지 이야기하고 함께 좋아하는 방식을 남기세요.",
+    "경험자에게 실제로 실행할 다음 단계에 관해 구체적으로 물으세요.",
+    "내 상황과 비슷한 곳에서 검증된 조언인지 확인하세요."
+  ],
+  [
+    "VI",
+    "The Lovers",
+    "연인",
+    "M60 88Q28 67 30 49q2-21 30-2 28-19 30 2 2 18-30 39ZM60 27v9",
+    "Bring a private choice into a shared conversation. Compare values through a real decision about time or effort.",
+    "Compare what it costs to say yes. Keep room for the work that supports your larger plans.",
+    "Attraction can feel like agreement. Look for follow-through before relying on either.",
+    "혼자 고민한 선택을 꺼내고 구체적인 결정을 통해 가치관을 확인하세요.",
+    "수락의 비용을 비교하고 더 큰 계획에 쓸 여유를 남기세요.",
+    "첫 끌림에 모든 것을 맡기기 전에 실제 행동을 살펴보세요."
+  ],
+  [
+    "VII",
+    "The Chariot",
+    "전차",
+    "M23 70h74l-9 14H32Zm12-5 8-24h34l8 24M60 27v37",
+    "Build a plan both people can steer. Speed can hide a difference in destination.",
+    "Pick one measurable four-week target, a review date, and a reason you would change course.",
+    "Pick a commitment to stop before adding another in the name of momentum.",
+    "두 사람 모두 의견을 낼 수 있는 계획을 세워보세요.",
+    "4주 목표 하나와 점검일, 방향을 바꿀 조건을 정하세요.",
+    "속도를 내기 전에 먼저 멈출 약속을 하나 골라보세요."
+  ],
+  [
+    "VIII",
+    "Strength",
+    "힘",
+    "M30 70q0-25 30-25t30 25l-15 17H45ZM43 34l8 11m26-11-8 11M51 67h18",
+    "Speak gently about something you have been minimizing. Leave room for the answer without retracting the question.",
+    "Practice the rate or salary conversation aloud with two honest examples of your impact.",
+    "Notice the first sign that help is overdue, before endurance becomes a habit.",
+    "별일 아닌 척해 온 이야기를 부드럽게 꺼내고 답할 시간을 주세요.",
+    "성과 두 가지를 준비해 단가나 연봉 이야기를 소리 내어 연습하세요.",
+    "도움이 필요한 첫 신호를 지나치지 마세요."
+  ],
+  [
+    "IX",
+    "The Hermit",
+    "은둔자",
+    "M41 46h38l-5 43H46Zm8 0V35h22v11M60 56v21m-8-11h16",
+    "Take quiet time to hear what you miss and what brings relief. Share it as a need you can name.",
+    "Audit one month of transactions. Find the recurring expense or bottleneck worth addressing first.",
+    "Give solitude an end time before it becomes a way to avoid contact.",
+    "혼자서 무엇이 그립고 무엇이 편한지 살핀 후 필요한 것을 말해보세요.",
+    "한 달치 거래를 보고 먼저 손볼 반복 지출이나 막히는 지점을 찾으세요.",
+    "회피가 되기 전에 대화로 돌아올 시간을 정하세요."
+  ],
+  [
+    "X",
+    "Wheel of Fortune",
+    "운명의 수레바퀴",
+    "M60 26v72M24 62h72M35 37l50 50m0-50L35 87",
+    "Try meeting outside your usual routine. A change in setting reveals which patterns follow you.",
+    "Build a fallback for the opportunity you expect and identify the trigger for using it.",
+    "Plan commitments for an average month while the good streak is still strong.",
+    "평소와 다른 상황에서 만나 그래도 반복되는 모습이 무엇인지 살펴보세요.",
+    "기대하는 기회가 어긋났을 때 쓸 대안과 실행 조건을 정하세요.",
+    "흐름이 좋을 때도 평범한 한 달을 기준으로 약속하세요."
+  ],
+  [
+    "XI",
+    "Justice",
+    "정의",
+    "M60 29v61M29 44h62M34 45l-9 23h18Zm52 0-9 23h18ZM43 91h34",
+    "Describe a disagreement in words both people recognize. Give each person one fair action this week.",
+    "Record scope, payment timing, and revision terms. Read them as if you had never met the other person.",
+    "Before keeping score, ask what the other person carries that you cannot see.",
+    "양쪽이 동의할 말로 의견 차이를 이야기하고 이번 주 할 일을 하나씩 정하세요.",
+    "작업 범위와 지급 시점, 수정 조건을 처음 보는 사람도 이해하게 적으세요.",
+    "눈에 보이지 않는 상대의 몫도 물어보세요."
+  ],
+  [
+    "XII",
+    "The Hanged Man",
+    "매달린 사람",
+    "M30 32h60M60 32v37l-18-18m18 6 15-16M45 80h30",
+    "Delay your familiar reply long enough to ask a new question. Imagine the other person's intent is still unknown.",
+    "Pause an expansion and use the time to learn which existing work pays back the most.",
+    "Give each pause a question and a review date. Waiting with no test can get expensive.",
+    "늘 하던 답을 잠시 미루고 상대의 의도에 관해 새로운 질문을 하세요.",
+    "일을 넓히기 전에 기존 일 중 가장 보람이 큰 일을 살펴보세요.",
+    "멈춰 있는 동안 풀 질문과 점검 날짜를 정하세요."
+  ],
+  [
+    "XIII",
+    "Death",
+    "죽음",
+    "M25 86q46-4 64-54-13 17-37 11l-6 21M25 92h70",
+    "Let an expired expectation go. Name what you need today before trying to recover the past.",
+    "Archive a project that repeatedly stays unfinished. Give the freed hours to one task with a clear finish.",
+    "Remove the reminder or shortcut that keeps restarting an old habit.",
+    "예전 관계를 되찾으려 하기 전에 오늘의 필요를 말하고 지난 기대를 내려놓으세요.",
+    "계속 미완성인 일을 접고 끝이 분명한 일 하나에 시간을 사용하세요.",
+    "오래된 습관을 다시 시작하게 만드는 알림이나 일정을 없애세요."
+  ],
+  [
+    "XIV",
+    "Temperance",
+    "절제",
+    "M27 39h29l-7 22H34Zm37 28h29l-7 22H71ZM46 65q8-15 28-3M45 76q13-13 27-7",
+    "Try a short check-in that works on tired days before adding a bigger shared obligation.",
+    "Pair stable work with one small experiment. Give each a budget and a review date.",
+    "Check whether both people can still say no when compromise is expected.",
+    "피곤한 날에도 지킬 수 있는 짧은 안부 시간을 마련하세요.",
+    "안정적인 일과 작은 실험을 병행하고 예산과 점검일을 각각 정하세요.",
+    "양보가 기대될 때도 두 사람 모두 거절할 수 있는지 살펴보세요."
+  ],
+  [
+    "XV",
+    "The Devil",
+    "악마",
+    "M35 52 26 32l23 11m36 9 9-20-23 11M44 76q16 16 32 0M30 90l10-10m50 10L80 80",
+    "Notice when you need a reply to feel steady. Keep an independent plan for the evening.",
+    "Identify a purchase trigger such as comparison, boredom, or fatigue. Put a waiting period before checkout.",
+    "A habit feels inevitable when its reward is immediate. Change the cue you encounter first.",
+    "답장이 와야 안심되는 순간을 알아차리고 혼자서도 할 저녁 계획을 남겨두세요.",
+    "결제를 부르는 상황을 찾고 충동과 결제 사이에 시간을 두세요.",
+    "습관을 시작하게 하는 첫 계기를 바꿔보세요."
+  ],
+  [
+    "XVI",
+    "The Tower",
+    "탑",
+    "M41 97V52h38v45M32 97h56M61 28 46 49h15l-4 24 23-33H65l7-12",
+    "When an old issue surfaces, discuss the specific event. A real disagreement gives you more to work with than guesses.",
+    "Back up an important file or document a process that only you know how to run.",
+    "Protect essentials first. Review lower-priority repairs when the pressure drops.",
+    "덮어둔 문제가 드러나면 실제 사건부터 이야기하세요.",
+    "중요한 파일을 백업하거나 나만 아는 절차를 기록하세요.",
+    "필수적인 것을 먼저 지키고 압박이 줄면 나머지를 살펴보세요."
+  ],
+  [
+    "XVII",
+    "The Star",
+    "별",
+    "M60 27 67 54 94 61 67 68 60 95 53 68 26 61 53 54Z",
+    "Share a small hope without asking for certainty. Find a tangible gesture that lets each person respond.",
+    "Describe the work you want to be remembered for. Publish one small example that makes it easy to see.",
+    "Decide what observable evidence would show that a hopeful change is becoming real.",
+    "확신을 요구하기보다 작은 바람을 말하고 서로 응답할 방법을 찾으세요.",
+    "기억되고 싶은 일이 무엇인지 적고 그 일을 보여주는 사례 하나를 공유하세요.",
+    "바라는 변화가 실제로 시작됐음을 보여줄 근거를 정하세요."
+  ],
+  [
+    "XVIII",
+    "The Moon",
+    "달",
+    "M79 28a34 34 0 1 0 17 50A31 31 0 0 1 79 28ZM29 98q17-17 33 0t33 0",
+    "Ask a neutral question before building a story around an unanswered message.",
+    "Treat an attractive estimate as a range. Check the source, assumptions, and what happens at the low end.",
+    "Fatigue makes a fear feel like a fact. Check it in daylight before making a lasting choice.",
+    "답이 없는 메시지에 결론을 내리기 전에 담담하게 질문하세요.",
+    "좋아 보이는 수치를 범위로 보고 가정과 가장 낮은 경우를 확인하세요.",
+    "피곤할 때 두려움이 사실처럼 느껴져요. 중요한 결정 전에는 맑을 때 확인하세요."
+  ],
+  [
+    "XIX",
+    "The Sun",
+    "태양",
+    "M60 25v13m0 47v13M23 62h13m48 0h13M34 36l10 10m32 32 10 10m0-52L76 46M44 78 34 88",
+    "Schedule something that is fun without being impressive. Notice who enjoys the same ordinary things.",
+    "Share a finished result with people who can use it, with one number or example that shows its value.",
+    "Success can crowd out recovery. Keep a rest day in the calendar while enthusiasm is high.",
+    "멋져 보일 필요 없이 즐거운 일을 일정에 넣어보세요.",
+    "결과물을 쓸 사람에게 보여주고 가치를 보여주는 숫자나 예시를 하나 붙이세요.",
+    "일이 잘될 때도 캘린더에 쉴 날을 남겨두세요."
+  ],
+  [
+    "XX",
+    "Judgement",
+    "심판",
+    "M32 41 88 32v39L32 59Zm9 22 7 22h12l-6-20M95 37l8-6m-8 22h10m-10 14 8 6",
+    "Judge a returning subject by current behavior. Give any second chance one condition both people can observe.",
+    "Revisit a skill or contact for a different context. Send one specific, relevant follow-up.",
+    "Keep one lesson that changes what you do next. Let the rest of the internal trial close.",
+    "예전 이야기가 돌아오면 지금의 행동을 기준으로 살펴보세요.",
+    "예전에 쓰던 기술을 다른 맥락에서 살펴보고 관련 있는 후속 연락을 한 번 하세요.",
+    "다음 행동을 바꿀 교훈 하나를 남기고 과거의 나를 심판하는 일은 멈추세요."
+  ],
+  [
+    "XXI",
+    "The World",
+    "세계",
+    "M60 32q38 0 38 30T60 92 22 62t38-30ZM60 42l14 20-14 20-14-20Z",
+    "Celebrate a shared finish and name what the relationship has made easier for both of you.",
+    "Finish the handoff, collect any agreed payment, and decide whether the format is worth repeating.",
+    "A finish can leave an empty space. Rest before filling it with another obligation.",
+    "함께 마친 일을 축하하고 관계 덕분에 쉬워진 점을 말해보세요.",
+    "인수인계를 마치고 약속한 대금을 받은 뒤 같은 방식으로 반복할지 정하세요.",
+    "끝낸 뒤 생긴 빈자리에 다음 의무를 넣기 전에 쉬어보세요."
+  ]
+];
+
+export const deck = entries.map(([roman, en, ko, path, love, money, warning, koLove, koMoney, koWarning], id) => ({
+  id, roman, name: { en, ko }, path,
+  readings: { en: [love, money, warning], ko: [koLove, koMoney, koWarning] }
+}));
