@@ -94,16 +94,10 @@ birth.addEventListener('input', () => birth.setCustomValidity(''));
 $('lang-en').addEventListener('click', () => setLanguage('en'));
 $('lang-ko').addEventListener('click', () => setLanguage('ko'));
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!validBirth(birth.value)) {
-    birth.setCustomValidity(strings[lang].invalid);
-    birth.reportValidity();
-    return;
-  }
+function startDeal(seedDate, autoReveal = false) {
   selected = focus.value;
-  draw = drawCards(birth.value, selected);
-  revealed = new Set();
+  draw = drawCards(seedDate, selected);
+  revealed = autoReveal ? new Set([0, 1, 2]) : new Set();
   shareStatus.textContent = '';
   const spread = $('spread');
   clearTimeout(dealTimer);
@@ -114,7 +108,25 @@ form.addEventListener('submit', event => {
   dealTimer = setTimeout(() => spread.classList.remove('is-shuffling'), 515);
   buttons[0].focus({ preventScroll: true });
   $('spread-panel').scrollIntoView({ block:'nearest', behavior:'instant' });
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!validBirth(birth.value)) {
+    birth.setCustomValidity(strings[lang].invalid);
+    birth.reportValidity();
+    return;
+  }
+  startDeal(birth.value, false);
 });
+
+const quickDrawBtn = $('quick-draw');
+if (quickDrawBtn) {
+  quickDrawBtn.addEventListener('click', () => {
+    const seed = validBirth(birth.value) ? birth.value : localIso();
+    startDeal(seed, true);
+  });
+}
 
 buttons.forEach((button, index) => button.addEventListener('click', () => {
   if (!draw.length || revealed.has(index)) return;

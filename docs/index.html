@@ -46,7 +46,10 @@
           <option value="turning" data-t="turnFocus">2027 Turning Point</option>
         </select></label>
       </div>
-      <button class="primary" type="submit"><span data-t="shuffle">Shuffle my cards</span><span aria-hidden="true">↗</span></button>
+      <div class="actions">
+        <button class="primary" type="submit"><span data-t="shuffle">Shuffle my cards</span><span aria-hidden="true">↗</span></button>
+        <button class="button" id="quick-draw" type="button" data-t="quickDraw" data-umami-event="instant-draw">Quick 1-tap draw ✦</button>
+      </div>
       <p class="subtle privacy" data-t="privacy">Free to draw. Your birth date stays in this browser.</p>
     </form>
   </div>
@@ -72,6 +75,7 @@
       <a class="button" id="share-x" target="_blank" rel="noopener noreferrer" data-t="shareX" data-umami-event="share-x">Share on X ↗</a>
       <a class="button" id="share-threads" target="_blank" rel="noopener noreferrer" data-t="shareThreads" data-umami-event="share-threads">Share on Threads ↗</a>
       <button class="button" id="copy" type="button" data-t="copy">Copy result</button>
+      <a class="primary" href="https://playmaster72.gumroad.com/l/fatecard-2027?offer_code=CYBER40" target="_blank" rel="noopener noreferrer" data-t="shareUnlock" data-umami-event="gumroad-click">Unlock 12-Month Playbook · $7.20 (-40%) ↗</a>
     </div>
     <p class="subtle" id="share-status" role="status"></p>
   </div>
