@@ -17,8 +17,8 @@ button:disabled{cursor:default}
 .hero{min-height:575px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(25px,5vw,80px);padding:60px 0 53px}
 .eyebrow,.spread-heading,.teaser{font-size:.7rem;letter-spacing:.18em;font-weight:700}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0}
-h1{font-size:clamp(3.2rem,6.3vw,6.1rem);letter-spacing:-.055em}
-h1,h2,.eyebrow{text-wrap:balance}
+h1{font-size:clamp(3.2rem,5.8vw,5.35rem);letter-spacing:-.055em}
+h2,.eyebrow{text-wrap:balance}
 h2{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.04em}
 h3{font-size:1.8rem}
 html[lang=ko] h1{font-size:clamp(2.55rem,5.3vw,4.6rem);line-height:1.2}
