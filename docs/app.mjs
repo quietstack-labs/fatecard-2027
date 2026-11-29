@@ -1,6 +1,7 @@
 import { drawCards, localIso, localizedCard, validBirth } from './engine.mjs';
 import { strings, positions, focusKeys } from './copy.mjs';
 import { downloadAura } from './aura.mjs';
+import { PREVIEW_MONTHS, WORKBOOK_PREVIEW_ROWS, buildReadingPitch } from './preview.mjs';
 
 const $ = id => document.getElementById(id);
 const form = $('draw-form');
@@ -10,12 +11,15 @@ const status = $('draw-status');
 const reading = $('reading');
 const share = $('share');
 const buttons = [...document.querySelectorAll('.card')];
+const peekTabs = [...document.querySelectorAll('.peek-tab')];
 const shareStatus = $('share-status');
 const site = document.querySelector('link[rel=canonical]').href;
 let lang = 'en';
 let draw = [];
 let selected = '';
 let revealed = new Set();
+let activePeekTab = 'playbook';
+let activeMonthId = PREVIEW_MONTHS[0].id;
 let dealTimer;
 
 function cardFace(card) {
@@ -29,6 +33,76 @@ function cardFace(card) {
 function summary() {
   const copy = strings[lang];
   return [copy.readingTitle, ...draw.map((card, index) => copy[positions[index]] + ' · ' + card.name[lang]), site].join('\n');
+}
+
+function renderPeek() {
+  const copy = strings[lang];
+  peekTabs.forEach(tab => {
+    const isActive = tab.dataset.peekTab === activePeekTab;
+    tab.setAttribute('aria-selected', String(isActive));
+  });
+  $('peek-panel-playbook').hidden = activePeekTab !== 'playbook';
+  $('peek-panel-workbook').hidden = activePeekTab !== 'workbook';
+  $('peek-panel-files').hidden = activePeekTab !== 'files';
+
+  const monthsWrap = $('peek-months');
+  monthsWrap.replaceChildren(...PREVIEW_MONTHS.map(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'month-pill';
+    btn.setAttribute('aria-pressed', String(item.id === activeMonthId));
+    btn.dataset.umamiEvent = 'peek-month';
+    btn.textContent = item.num + ' · ' + item.short[lang];
+    btn.addEventListener('click', () => {
+      activeMonthId = item.id;
+      renderPeek();
+    });
+    return btn;
+  }));
+
+  const current = PREVIEW_MONTHS.find(item => item.id === activeMonthId) || PREVIEW_MONTHS[0];
+  const monthBody = $('peek-month-body');
+  const eyebrow = document.createElement('p');
+  eyebrow.className = 'eyebrow';
+  eyebrow.textContent = current.num + ' / ' + current.month[lang].toUpperCase() + ' — ' + current.theme[lang];
+  const heading = document.createElement('h3');
+  heading.textContent = current.arcana[lang];
+
+  const loveP = document.createElement('p');
+  const loveStrong = document.createElement('strong');
+  loveStrong.textContent = current.loveDate + ' · ' + copy.peekLoveTag + ' — ';
+  loveP.append(loveStrong, current.love[lang]);
+
+  const moneyP = document.createElement('p');
+  const moneyStrong = document.createElement('strong');
+  moneyStrong.textContent = current.moneyDate + ' · ' + copy.peekMoneyTag + ' — ';
+  moneyP.append(moneyStrong, current.money[lang]);
+
+  const qP = document.createElement('p');
+  qP.className = 'peek-meta';
+  const qStrong = document.createElement('strong');
+  qStrong.textContent = copy.peekQuestionTag + ': ';
+  qP.append(qStrong, current.question[lang]);
+
+  const rP = document.createElement('p');
+  rP.className = 'peek-meta';
+  const rStrong = document.createElement('strong');
+  rStrong.textContent = copy.peekRitualTag + ': ';
+  rP.append(rStrong, current.ritual[lang]);
+
+  monthBody.replaceChildren(eyebrow, heading, loveP, moneyP, qP, rP);
+
+  const wbBody = $('peek-wb-rows');
+  wbBody.replaceChildren(...WORKBOOK_PREVIEW_ROWS.map(row => {
+    const tr = document.createElement('tr');
+    const cells = [row.date, row.track[lang], row.arcana[lang], row.prompt[lang], row.status[lang]];
+    cells.forEach(val => {
+      const td = document.createElement('td');
+      td.textContent = val;
+      tr.append(td);
+    });
+    return tr;
+  }));
 }
 
 function render() {
@@ -64,10 +138,15 @@ function render() {
     const encoded = encodeURIComponent(summary());
     $('share-x').href = 'https://twitter.com/intent/tweet?text=' + encoded;
     $('share-threads').href = 'https://www.threads.net/intent/post?text=' + encoded;
+    const pitch = buildReadingPitch(draw, lang);
+    $('pitch-eyebrow').textContent = pitch.eyebrow;
+    $('pitch-title').textContent = pitch.title;
+    $('pitch-body').textContent = pitch.body;
   } else {
     $('share-x').removeAttribute('href');
     $('share-threads').removeAttribute('href');
   }
+  renderPeek();
 }
 
 function setLanguage(value) {
@@ -93,6 +172,13 @@ birth.max = localIso();
 birth.addEventListener('input', () => birth.setCustomValidity(''));
 $('lang-en').addEventListener('click', () => setLanguage('en'));
 $('lang-ko').addEventListener('click', () => setLanguage('ko'));
+
+peekTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    activePeekTab = tab.dataset.peekTab;
+    renderPeek();
+  });
+});
 
 function startDeal(seedDate, autoReveal = false) {
   selected = focus.value;
