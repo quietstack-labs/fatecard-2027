@@ -113,11 +113,11 @@ test('buildReadingPitch tailors post-reading CTA copy to all 3 drawn cards in EN
   assert.throws(() => buildReadingPitch(sampleDraw.slice(0, 2), 'en'), RangeError);
 });
 
-test('dual CTA Gumroad links (CYBER40 + PWYW $0+ Starter) and Umami events are wired', () => {
+test('retired kit links are gone and Umami events are wired', () => {
   const html = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8');
-  assert.ok(html.includes('https://playmaster72.gumroad.com/l/fatecard-2027?offer_code=CYBER40'));
-  assert.ok(html.includes('https://playmaster72.gumroad.com/l/cashcode-starter-2027'));
-  for (const ev of ['instant-draw','card-download','share-x','share-threads','gumroad-click','pwyw-starter-click','peek-tab']) {
+  assert.ok(html.includes('https://fatecard-2027.pages.dev/'));
+  assert.ok(html.includes('https://quietstack-labs.github.io/cashcode-2027/'));
+  for (const ev of ['instant-draw','card-download','share-x','share-threads','peek-tab']) {
     assert.ok(html.includes(`data-umami-event="${ev}"`), `missing umami event ${ev}`);
   }
 });
